@@ -107,7 +107,7 @@
   }
   form.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.dataset.range) form.elements[t.dataset.range].value = t.value;
+    if (t.dataset.range) form.querySelector(`[name="${t.dataset.range}"]`).value = t.value; // form.elements.length maydon emas, elementlar soni
     else if (t.type === 'number' && t !== qty) { const r = form.querySelector(`[data-range="${t.name}"]`); if (r) r.value = t.value; }
     update();
   });
