@@ -26,9 +26,10 @@
 <link rel="icon" href="../img/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" as="image" href="../img/grilyato-shift-1920.webp" imagesrcset="../img/grilyato-shift-960.webp 960w, ../img/grilyato-shift-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 801px)" href="../img/grilyato-shift-1920.webp" imagesrcset="../img/grilyato-shift-960.webp 960w, ../img/grilyato-shift-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 800px)" href="../img/grilyato-shift-mob.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=mxyi3tjg">
+<link rel="stylesheet" href="../style.css?v=mxyin6dj">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://hadidart.uz/#kompaniya","name":"Hadid Art","description":"Грильято шып, диффузор шып жана LED чырак: сатуу, жеткирүү жана орнотуу.","url":"https://hadidart.uz/","logo":"https://hadidart.uz/img/icon-512.png","image":"https://hadidart.uz/img/og.jpg","telephone":"+998919748888","address":{"@type":"PostalAddress","streetAddress":"Ташкент, 7-Шуманай өтмөгү, 2 (Афзал көчөсү, 4)","addressLocality":"Toshkent","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":41.333099,"longitude":69.200289},"sameAs":["https://www.instagram.com/hadid_arts/","https://t.me/hadidart"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Кайсы торчо өлчөмүн тандоо керек?","acceptedAnswer":{"@type":"Answer","text":"Кичине торчо шыптын үстүн жакшыраак жашырат жана жыш көрүнөт. Чоң торчо жеңилирээк, ачыгыраак жана арзаныраак. Калькулятордогу чийме 1 м²де канча торчо чыгарын көрсөтөт."}},{"@type":"Question","name":"Бийиктик эмнени өзгөртөт?","acceptedAnswer":{"@type":"Answer","text":"Профиль бийик болгон сайын капталынан караганда торчолор жабылып, шыптын ичи азыраак көрүнөт."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Башкы бет","item":"https://hadidart.uz/"},{"@type":"ListItem","position":2,"name":"Грильято шып","item":"https://hadidart.uz/grilyato.html"}]},{"@type":"Product","name":"Грильято шып","description":"Грильято шып 1 м² үчүн 5,2 $ баштап. Бөлмөнү, торчону жана бийиктикти тандап, чиймеден көрүп, баасын онлайн эсептеңиз. Жеткирүү жана орнотуу.","image":"https://hadidart.uz/img/grilyato-shift-1920.webp","brand":{"@type":"Brand","name":"Hadid Art"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":5.2,"url":"https://hadidart.uz/grilyato.html"}}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -49,7 +50,7 @@
 </header>
 <main id="asosiy">
 <section class="p-hero" data-tone="dark">
-  <div class="p-media" data-parallax><picture><img src="../img/grilyato-shift-1920.webp" srcset="../img/grilyato-shift-960.webp 960w, ../img/grilyato-shift-1920.webp 1920w" sizes="100vw" width="1920" height="1072" alt="Грильято шып интерьерде" fetchpriority="high" decoding="async"></picture></div>
+  <div class="p-media" data-parallax><picture><source media="(max-width: 800px)" srcset="../img/grilyato-shift-mob.webp"><img src="../img/grilyato-shift-1920.webp" srcset="../img/grilyato-shift-960.webp 960w, ../img/grilyato-shift-1920.webp 1920w" sizes="100vw" width="1920" height="1072" alt="Грильято шып интерьерде" fetchpriority="high" decoding="async"></picture></div>
   <div class="p-copy wrap">
     <nav class="crumbs" aria-label="Жол"><a href="index.html">Башкы бет</a><span aria-hidden="true">/</span><span aria-current="page">Грильято шып</span></nav>
     <h1>Грильято шып</h1>
@@ -104,13 +105,13 @@
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 <script>window.HADID={"company":{"name":"Hadid Art","phone":"+998 91 974 88 88","telegram":"HADID_ART","address":"Ташкент, 7-Шуманай өтмөгү, 2 (Афзал көчөсү, 4)"},"usdRate":null,"services":{"deliveryFrom":500,"install":{"grilyato":null,"diffuzor":null,"led-chiroq":null}},"lang":"ky","num":"ru-RU","root":"../","t":{"m":"м","soʻm":"сум","alohida hisoblanadi":"өзүнчө эсептелет","bor":"бар","{0} $ dan oshsa":"{0} $ ашса","Hisobni yuklab olish (PDF)":"Эсепти жүктөп алуу (PDF)","Narxni yuklab olish (PDF)":"Баасын жүктөп алуу (PDF)","Oʻlcham oʻzgargan. Avval «Hisoblash» tugmasini bosing.":"Өлчөм өзгөрдү. Адегенде «Эсептөө» баскычын басыңыз.","PDF tayyorlanmoqda":"PDF даярдалууда","{0}: dastlabki hisob":"{0}: алдын ала эсеп","Mahsulot narxi":"Товардын баасы","Sotuvchi bilan kelishiladi":"Сатуучу менен макулдашылат","Yetkazib berish":"Жеткирүү","Oʻrnatish":"Орнотуу","Namunaviy narxlar asosida hisoblangan.":"Үлгү баалар боюнча эсептелген.","Bu dastlabki hisob. Yakuniy narx oʻlchov olingandan keyin tasdiqlanadi.":"Бул алдын ала эсеп. Акыркы баа өлчөө алынгандан кийин такталат.","PDF yaratilmadi. Internetni tekshirib, qayta bosing.":"PDF түзүлбөй калды. Интернетти текшерип, кайра басыңыз.","Sotuvchining Telegram manzili hali qoʻshilmagan.":"Сатуучунун Telegram дареги али кошулган эмес.","Avval oʻlchamlarni toʻgʻri kiriting.":"Адегенде өлчөмдөрдү туура киргизиңиз.","Animatsiyani davom ettirish":"Анимацияны улантуу","Animatsiyani toʻxtatish":"Анимацияны токтотуу","{0} dan {1} m gacha son kiriting":"{0} мден {1} мге чейин сан киргизиңиз","{0} dan {1} sm gacha son kiriting":"{0} смден {1} смге чейин сан киргизиңиз","{0} dan {1} gacha son kiriting":"{0} менен {1} ортосунда сан киргизиңиз","Telefon raqami hali qoʻshilmagan.":"Телефон номери али кошулган эмес.","Instagram sahifasi hali qoʻshilmagan.":"Instagram барагы али кошулган эмес.","Sotuvchi aytadi":"Сатуучу айтат","Xona":"Бөлмө","Maydon":"Аянты","Katak":"Торчо","Balandlik":"Бийиктиги","1 m² narxi":"1 м² баасы","Shu xonaga {0} ta katak":"Бул бөлмөгө {0} торчо","Turi":"Түрү","Rang":"Түсү","Balandligi":"Бийиктиги","Qalinligi":"Калыңдыгы","Shift":"Шып","Uzunligi":"Узундугу","1 metr narxi":"1 метр баасы","Shakli":"Формасы","Model":"Модель","Quvvati":"Кубаттуулугу","W":"Вт","Diametri":"Диаметри","{0} sm":"{0} см","Umumiy eni":"Жалпы туурасы","Soni":"Саны","{0} dona":"{0} даана","1 dona narxi":"1 даана баасы","Assalomu alaykum! {0} boʻyicha yozyapman.":"Саламатсызбы! {0} боюнча жазып жатам.","Narxini aytib bera olasizmi?":"Баасын айтып бере аласызбы?","Dastlabki narx":"Алдын ала баасы","Xona rejasi":"Бөлмөнүн планы","1 m²: {0} ta":"1 м²: {0} торчо","1 m² da {0} ta katak":"1 м²де {0} торчо","{0} mm":"{0} мм","balandligi {0} mm":"бийиктиги {0} мм"}}</script>
 <script>window.T=(s,...a)=>((HADID.t||{})[s]||s).replace(/\{(\d)\}/g,(_,i)=>a[i])</script>
-<script src="../vendor/gsap.min.js?v=mxyi3tjg" defer></script>
-<script src="../vendor/ScrollTrigger.min.js?v=mxyi3tjg" defer></script>
-<script src="../vendor/lenis.min.js?v=mxyi3tjg" defer></script>
-<script src="../js/grid.js?v=mxyi3tjg" defer></script>
-<script src="../js/views.js?v=mxyi3tjg" defer></script>
-<script src="../js/price.js?v=mxyi3tjg" defer></script>
-<script src="../js/calc.js?v=mxyi3tjg" defer></script>
-<script src="../js/main.js?v=mxyi3tjg" defer></script>
+<script src="../vendor/gsap.min.js?v=mxyin6dj" defer></script>
+<script src="../vendor/ScrollTrigger.min.js?v=mxyin6dj" defer></script>
+<script src="../vendor/lenis.min.js?v=mxyin6dj" defer></script>
+<script src="../js/grid.js?v=mxyin6dj" defer></script>
+<script src="../js/views.js?v=mxyin6dj" defer></script>
+<script src="../js/price.js?v=mxyin6dj" defer></script>
+<script src="../js/calc.js?v=mxyin6dj" defer></script>
+<script src="../js/main.js?v=mxyin6dj" defer></script>
 </body>
 </html>
