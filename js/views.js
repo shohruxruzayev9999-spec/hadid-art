@@ -1,8 +1,8 @@
 // Kalkulyator koʻrinishlari: grilyato chizmasi (2D) va LED chiroq (xonadagi haqiqiy oʻlchamda).
 (function () {
   const { fit, hex, mix, rgb } = window.Grid;
-  const num = (n, d = 0) => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
-  const FONT = 'Manrope, system-ui, sans-serif';
+  const num = (n, d = 0) => Number(n).toLocaleString(window.HADID.num, { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
+  const FONT = getComputedStyle(document.body).fontFamily;
 
   // ── Grilyato: oq fonda, chapda xona rejasi, oʻngda 1 × 1 m boʻlak ──
   function grilyato(canvas, a) {
@@ -28,9 +28,9 @@
       ctx.stroke(); ctx.globalAlpha = 1;
     }
     ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(rx, ry, rw, rh);
-    text('Xona rejasi', rx, pad + fs, { color: mute });
-    text(`${num(a.length, 1)} m`, rx + rw / 2, ry + rh + fs + 7, { align: 'center', bold: true });
-    text(`${num(a.width, 1)} m`, rx + rw + 8, ry + rh / 2, { base: 'middle', bold: true });
+    text(T('Xona rejasi'), rx, pad + fs, { color: mute });
+    text(`${num(a.length, 1)} ${T('m')}`, rx + rw / 2, ry + rh + fs + 7, { align: 'center', bold: true });
+    text(`${num(a.width, 1)} ${T('m')}`, rx + rw + 8, ry + rh / 2, { base: 'middle', bold: true });
 
     // 1 × 1 m boʻlak: kataklar soni shu yerda sanaladi
     const m = side / 1000, p = a.cell * m, line = Math.max(1.4, 10 * m);
@@ -42,13 +42,13 @@
     ctx.restore();
     ctx.strokeStyle = bar; ctx.lineWidth = line; ctx.strokeRect(fx, fy, side, side);
     const n = Math.round((1000 / a.cell) ** 2);
-    text(small ? `1 m²: ${n} ta` : `1 m² da ${n} ta katak`, fx, pad + fs, { bold: true });
+    text(small ? T('1 m²: {0} ta', n) : T('1 m² da {0} ta katak', n), fx, pad + fs, { bold: true });
 
     // Yon kesim: profil balandligi
     const sy = fy + side + 16, ph = a.height * 0.5;
     ctx.fillStyle = bar; ctx.fillRect(fx, sy, side, 1.5);
     for (let x = 0; x <= side + 0.5; x += p) ctx.fillRect(Math.min(fx + x, fx + side - 2), sy, 2, ph);
-    text(`${small ? '' : 'balandligi '}${Math.round(a.height)} mm`, fx, sy + 22 + fs, { color: mute });
+    text(small ? T('{0} mm', Math.round(a.height)) : T('balandligi {0} mm', Math.round(a.height)), fx, sy + 22 + fs, { color: mute });
   }
 
   // ── LED: kamera va xona oʻlchami fon rasmidan olingan (px, m) ──

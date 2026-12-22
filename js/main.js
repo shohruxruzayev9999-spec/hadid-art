@@ -46,15 +46,21 @@
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu')) { close(); burger.focus(); } });
 
+  // Til menyusi: tashqariga bosilsa yoki Escape bilan yopiladi
+  const lang = document.querySelector('[data-lang]');
+  if (lang) {
+    document.addEventListener('click', (e) => { if (!lang.contains(e.target)) lang.open = false; });
+    lang.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });
+  }
+
   // Xabar
   const toast = document.querySelector('[data-toast]');
   let tt;
   window.say = (text) => { toast.textContent = text; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 4200); };
   const why = {
-    phone: 'Telefon raqami hali qoʻshilmagan.',
-    telegram: 'Sotuvchining Telegram manzili hali qoʻshilmagan.',
-    instagram: 'Instagram sahifasi hali qoʻshilmagan.',
-    reels: 'Reels havolasi qoʻshilgach, shu yerdan Instagram ochiladi.',
+    phone: T('Telefon raqami hali qoʻshilmagan.'),
+    telegram: T('Sotuvchining Telegram manzili hali qoʻshilmagan.'),
+    instagram: T('Instagram sahifasi hali qoʻshilmagan.'),
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-missing]'); if (b) window.say(why[b.dataset.missing]); });
 

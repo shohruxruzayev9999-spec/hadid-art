@@ -48,7 +48,7 @@
     c.addEventListener('focus', () => { if (c.matches(':focus-visible')) { held = true; go(i); } });
     c.addEventListener('blur', () => { held = false; arm(); });
   });
-  const label = () => { pause.setAttribute('aria-pressed', stopped); pause.setAttribute('aria-label', stopped ? 'Animatsiyani davom ettirish' : 'Animatsiyani toʻxtatish'); };
+  const label = () => { pause.setAttribute('aria-pressed', stopped); pause.setAttribute('aria-label', stopped ? T('Animatsiyani davom ettirish') : T('Animatsiyani toʻxtatish')); };
   pause.addEventListener('click', () => { stopped = !stopped; label(); arm(); });
   document.addEventListener('visibilitychange', arm);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; arm(); }, { threshold: 0.35 }).observe(hero);
@@ -57,7 +57,8 @@
 
   // ── Tezkor hisob (grilyato) ──
   const form = document.querySelector('[data-quick]'), sum = form.querySelector('[data-sum]'), C = window.HADID;
-  const num = (n, d = 2) => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
+  const num = (n, d = 2) => Number(n).toLocaleString(C.num, { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
+  const usd = (s) => (C.lang === 'en' ? '$' + s : s + '\u00a0$');
   const shown = { n: 0 };
   function calc() {
     const f = form.elements; let ok = true;
@@ -72,17 +73,17 @@
   function show() {
     const r = calc();
     gsap.killTweensOf(shown);
-    if (!r) { sum.textContent = '1–40 m kiriting'; sum.classList.add('bad'); return; }
+    if (!r) { sum.textContent = T('1–40 m kiriting'); sum.classList.add('bad'); return; }
     sum.classList.remove('bad');
-    gsap.to(shown, { n: r.total, duration: calm ? 0 : 0.5, ease: 'power2.out', onUpdate: () => { sum.textContent = num(shown.n, 1) + '\u00a0$'; }, onComplete: () => { sum.textContent = num(r.total) + '\u00a0$'; } });
+    gsap.to(shown, { n: r.total, duration: calm ? 0 : 0.5, ease: 'power2.out', onUpdate: () => { sum.textContent = usd(num(shown.n, 1)); }, onComplete: () => { sum.textContent = usd(num(r.total)); } });
   }
-  const first = calc(); if (first) { shown.n = first.total; sum.textContent = num(first.total) + '\u00a0$'; }
+  const first = calc(); if (first) { shown.n = first.total; sum.textContent = usd(num(first.total)); }
   form.addEventListener('input', show);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const r = calc();
     if (!r) { form.querySelector('[aria-invalid=true]').focus(); return; }
-    const t = ['Assalomu alaykum! Grilyato shift buyurtma qilmoqchiman.', `Xona: ${num(r.a)} × ${num(r.b)} m`, `Katak: ${r.cell}`, `Balandlik: ${r.height}`, `Dastlabki narx: ${num(r.total)} $`];
+    const t = [T('Assalomu alaykum! Grilyato shift buyurtma qilmoqchiman.'), `${T('Xona')}: ${num(r.a)} × ${num(r.b)} ${T('m')}`, `${T('Katak')}: ${r.cell}`, `${T('Balandlik')}: ${r.height}`, `${T('Dastlabki narx')}: ${usd(num(r.total))}`];
     window.open(`https://t.me/${C.company.telegram}?text=${encodeURIComponent(t.join('\n').replace(/\u00a0/g, ' '))}`, '_blank', 'noopener');
   });
 

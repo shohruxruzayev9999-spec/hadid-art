@@ -6,14 +6,14 @@
   const form = root.querySelector('form');
   const $ = (s) => root.querySelector(s);
   const view = $('[data-view]'), canvas = view.querySelector('canvas'), plan = $('[data-plan]'), tag = $('[data-tag]');
-  const dur = calm ? 0 : 0.7;
-  const ASK = 'Sotuvchi aytadi';
+  const dur = calm ? 0 : 0.7, M = T('m');
+  const ASK = T('Sotuvchi aytadi');
 
   // ── Raqamlar ──
-  const num = (n, d = 0) => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
+  const num = (n, d = 0) => Number(n).toLocaleString(C.num, { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
   const k1 = (n) => Math.round(n / 1000) * 1000; // soʻm: birlik narxi avval yaxlitlanadi, keyin koʻpaytiriladi
-  const som = (n) => `${num(k1(n))}\u00a0soʻm`;
-  const money = (n) => (P.currency === 'USD' ? `${num(Math.round(n * 100) / 100, 2)}\u00a0$` : som(n));
+  const som = (n) => `${num(k1(n))}\u00a0${T('soʻm')}`;
+  const money = (n) => (P.currency === 'USD' ? (C.lang === 'en' ? `$${num(Math.round(n * 100) / 100, 2)}` : `${num(Math.round(n * 100) / 100, 2)}\u00a0$`) : som(n));
   const inSom = (n) => (P.currency === 'USD' && C.usdRate ? `≈ ${som(n * C.usdRate)}` : '');
 
   // ── Qiymatlarni oʻqish ──
@@ -57,29 +57,29 @@
   const compute = {
     grilyato({ v, label }) {
       const area = v.length * v.width, cells = Math.round((v.length * 1000 / v.cell) * (v.width * 1000 / v.cell)), unit = R[v.height][v.cell];
-      return { total: area * unit, units: area, lines: [['Xona', `${num(v.length, 1)} × ${num(v.width, 1)} m`], ['Maydon', `${num(area, 2)} m²`], ['Katak', label.cell], ['Balandlik', label.height], ['1 m² narxi', money(unit)]], tag: `Shu xonaga ${num(cells)} ta katak` };
+      return { total: area * unit, units: area, lines: [[T('Xona'), `${num(v.length, 1)} × ${num(v.width, 1)} ${M}`], [T('Maydon'), `${num(area, 2)} ${M}²`], [T('Katak'), label.cell], [T('Balandlik'), label.height], [T('1 m² narxi'), money(unit)]], tag: T('Shu xonaga {0} ta katak', num(cells)) };
     },
     diffuzor({ v, label }) {
       const ready = v.kind === 'tayyor', area = ready ? v.length * v.width : v.meters, t = R[v.kind][v.color], unit = t && (v.thick ? t[v.thick][v.strip] : t[v.strip]);
-      const lines = [['Turi', label.kind], ['Rang', label.color], ['Balandligi', label.strip]];
-      if (v.thick) lines.push(['Qalinligi', label.thick]);
-      if (ready) lines.push(['Shift', `${num(v.length, 1)} × ${num(v.width, 1)} m`], ['Maydon', `${num(area, 2)} m²`]); else lines.push(['Uzunligi', `${num(area, 1)} m`]);
-      lines.push([ready ? '1 m² narxi' : '1 metr narxi', unit ? money(unit) : ASK]);
-      return { total: unit ? area * unit : null, units: area, lines, tag: `${label.color}, ${num(area, 2)} ${ready ? 'm²' : 'm'}` };
+      const lines = [[T('Turi'), label.kind], [T('Rang'), label.color], [T('Balandligi'), label.strip]];
+      if (v.thick) lines.push([T('Qalinligi'), label.thick]);
+      if (ready) lines.push([T('Shift'), `${num(v.length, 1)} × ${num(v.width, 1)} ${M}`], [T('Maydon'), `${num(area, 2)} ${M}²`]); else lines.push([T('Uzunligi'), `${num(area, 1)} ${M}`]);
+      lines.push([ready ? T('1 m² narxi') : T('1 metr narxi'), unit ? money(unit) : ASK]);
+      return { total: unit ? area * unit : null, units: area, lines, tag: `${label.color}, ${num(area, 2)} ${M}${ready ? '²' : ''}` };
     },
     'led-chiroq'({ v, label }) {
-      const lines = [['Shakli', label.shape]]; let unit = null;
+      const lines = [[T('Shakli'), label.shape]]; let unit = null;
       if (v.shape === 'chiziqli') {
         const m = R.linear[v.model], i = R.sizes.indexOf(+v.len);
         unit = (v.color === 'teri' ? m.teri : m.price)[i];
-        lines.push(['Uzunligi', label.len], ['Model', v.model], ['Quvvati', `${R.watt[m.watt][i]} W`]);
+        lines.push([T('Uzunligi'), label.len], [T('Model'), v.model], [T('Quvvati'), `${R.watt[m.watt][i]} ${T('W')}`]);
       } else if (v.shape === 'halqa') {
         const d = Math.round(v.dia / 10) * 10;
         unit = R.ring[v.ring][(d - 60) / 10];
-        lines.push(['Diametri', `${d} sm`], ['Model', v.ring]);
-      } else lines.push(['Umumiy eni', `${num(v.span)} sm`]);
-      lines.push(['Rang', label.color], ['Soni', `${num(v.qty)} dona`], ['1 dona narxi', unit ? money(unit) : ASK]);
-      return { total: unit ? v.qty * unit : null, units: v.qty, lines, tag: `${label.shape}, ${label.color.toLowerCase()}` };
+        lines.push([T('Diametri'), T('{0} sm', d)], [T('Model'), v.ring]);
+      } else lines.push([T('Umumiy eni'), T('{0} sm', num(v.span))]);
+      lines.push([T('Rang'), label.color], [T('Soni'), T('{0} dona', num(v.qty))], [T('1 dona narxi'), unit ? money(unit) : ASK]);
+      return { total: unit ? v.qty * unit : null, units: v.qty, lines, tag: `${label.shape}, ${label.color.toLocaleLowerCase(C.lang)}` };
     },
   }[P.id];
 
@@ -102,7 +102,7 @@
     diffuzor(v) {
       swapPic(v.color);
       plan.toggleAttribute('hidden', v.kind !== 'tayyor');
-      if (v.kind === 'tayyor') room(v.length, v.width, (x, y, w, h) => { let s = ''; for (let j = 8; j < h - 4; j += 9) { s += `<path d="M${x} ${y + j}`; for (let i = 0; i + 8 <= w; i += 8) s += `q4 ${(i / 8) % 2 ? 6 : -6} 8 0`; s += '"/>'; } return s; }, `${num(v.length, 1)} m`, `${num(v.width, 1)} m`);
+      if (v.kind === 'tayyor') room(v.length, v.width, (x, y, w, h) => { let s = ''; for (let j = 8; j < h - 4; j += 9) { s += `<path d="M${x} ${y + j}`; for (let i = 0; i + 8 <= w; i += 8) s += `q4 ${(i / 8) % 2 ? 6 : -6} 8 0`; s += '"/>'; } return s; }, `${num(v.length, 1)} ${M}`, `${num(v.width, 1)} ${M}`);
     },
     'led-chiroq'(v) {
       const c = V.hex(radio('color').dataset.hex), m = (v.model || v.ring || '').match(/(\d+)\/(\d+)/) || [0, 50, 75];
@@ -119,8 +119,8 @@
   // ── Yangilash ──
   const total = $('[data-total]'), stale = $('[data-stale]'), sum = $('[data-sum]'), approx = $('[data-som]'), ask = $('[data-ask]');
   const submit = form.querySelector('[type=submit]'), tg = $('[data-tg]');
-  const extra = (price, units) => (price == null ? 'alohida hisoblanadi' : som(price * units));
-  const services = (res) => { $('[data-delivery]').textContent = res.total > C.services.deliveryFrom ? 'bor' : `${C.services.deliveryFrom} $ dan oshsa`; $('[data-install]').textContent = extra(C.services.install[P.id], res.units); };
+  const extra = (price, units) => (price == null ? T('alohida hisoblanadi') : som(price * units));
+  const services = (res) => { $('[data-delivery]').textContent = res.total > C.services.deliveryFrom ? T('bor') : T('{0} $ dan oshsa', C.services.deliveryFrom); $('[data-install]').textContent = extra(C.services.install[P.id], res.units); };
   let open = false; // «Hisoblash» bosilganmi
   function update() {
     tidy();
@@ -132,7 +132,7 @@
     tag.textContent = res.tag;
     show(st.v, res);
     // Narxi kelishiladigan tanlovda hisoblash shart emas: darrov sotuvchiga yuboriladi
-    submit.hidden = free; $('[data-pdf]').textContent = free ? 'Hisobni yuklab olish (PDF)' : 'Narxni yuklab olish (PDF)'; ask.hidden = !free; sum.hidden = free;
+    submit.hidden = free; $('[data-pdf]').textContent = free ? T('Hisobni yuklab olish (PDF)') : T('Narxni yuklab olish (PDF)'); ask.hidden = !free; sum.hidden = free;
     tg.className = `btn wide ${free ? 'main' : 'line'}`;
     if (free) { result = res; sig = res.sig; total.hidden = false; stale.hidden = true; approx.textContent = ''; services(res); }
     else { total.hidden = !open; if (open) stale.hidden = res.sig === sig; }
@@ -174,55 +174,77 @@
     } catch { return null; } // fayl toʻgʻridan-toʻgʻri ochilganda brauzer rasmni bermaydi
   }
   async function logoData() {
-    try { const im = new Image(); im.src = 'img/logo-mark.webp'; await im.decode(); return { data: toData(im, im.naturalWidth * 2, im.naturalHeight * 2, 'image/png'), k: im.naturalWidth / im.naturalHeight }; } catch { return null; }
+    try { const im = new Image(); im.src = C.root + 'img/logo-mark.webp'; await im.decode(); return { data: toData(im, im.naturalWidth * 2, im.naturalHeight * 2, 'image/png'), k: im.naturalWidth / im.naturalHeight }; } catch { return null; }
+  }
+  // PDF ichidagi shrift faqat lotincha: kirill, turk va xitoy yozuvi rasm qilib qoʻyiladi
+  const uni = !['uz', 'en'].includes(C.lang), FONT = getComputedStyle(document.body).fontFamily, PX = 5, MM = 0.3528;
+  const pen = document.createElement('canvas').getContext('2d');
+  const face = (size, bold) => `${bold ? 700 : 400} ${size * PX}px ${FONT}`;
+  function glyphs(t, size, bold, col) {
+    pen.font = face(size, bold);
+    const c = document.createElement('canvas'), w = Math.max(1, Math.ceil(pen.measureText(t).width) + 4), h = Math.ceil(size * PX * 1.5), base = size * PX * 1.1;
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.font = face(size, bold); x.fillStyle = `rgb(${col})`; x.fillText(t, 1, base);
+    return { data: c.toDataURL('image/png'), w: (w / PX) * MM, h: (h / PX) * MM, base: (base / PX) * MM };
+  }
+  function wrap(t, size, mm) {
+    pen.font = face(size, false);
+    const max = (mm / MM) * PX, cjk = C.lang === 'zh', out = ['']; // xitoychada soʻz orasi yoʻq
+    for (const w of cjk ? [...t] : t.split(' ')) { const next = out[out.length - 1] + (cjk || !out[out.length - 1] ? '' : ' ') + w; if (pen.measureText(next).width > max) out.push(w); else out[out.length - 1] = next; }
+    return out;
   }
   $('[data-pdf]').addEventListener('click', async (e) => {
     const b = e.currentTarget, text = b.textContent;
-    if (!stale.hidden) { window.say('Oʻlcham oʻzgargan. Avval «Hisoblash» tugmasini bosing.'); return; }
-    b.disabled = true; b.textContent = 'PDF tayyorlanmoqda';
+    if (!stale.hidden) { window.say(T('Oʻlcham oʻzgargan. Avval «Hisoblash» tugmasini bosing.')); return; }
+    b.disabled = true; b.textContent = T('PDF tayyorlanmoqda');
     try {
-      if (!window.jspdf) await load('vendor/jspdf.umd.min.js');
+      if (!window.jspdf) await load(C.root + 'vendor/jspdf.umd.min.js');
       const logo = await logoData();
       const d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), X = 20, W = 170; let y = 24;
-      const put = (t, x, yy, size, bold, col = [23, 21, 15], opt) => { d.setFont('helvetica', bold ? 'bold' : 'normal').setFontSize(size).setTextColor(...col).text(ascii(t), x, yy, opt); };
+      if (uni) await Promise.all([400, 700].map((w) => document.fonts.load(`${w} 40px ${FONT}`, P.name)));
+      const put = (t, x, yy, size, bold, col = [23, 21, 15], opt) => {
+        if (uni) { const g = glyphs(String(t), size, bold, col); d.addImage(g.data, 'PNG', opt && opt.align === 'right' ? x - g.w : x, yy - g.base, g.w, g.h, undefined, 'FAST'); return; }
+        d.setFont('helvetica', bold ? 'bold' : 'normal').setFontSize(size).setTextColor(...col).text(ascii(t), x, yy, opt);
+      };
       const grey = [107, 102, 90], right = { align: 'right' };
       let lx = X;
       if (logo) { d.addImage(logo.data, 'PNG', X, y - 10.5, 13 * logo.k, 13); lx = X + 13 * logo.k + 4; }
       put(C.company.name, lx, y, 22, true);
-      put(new Date().toLocaleDateString('ru-RU'), X + W, y, 10, false, grey, right);
+      put(new Date().toLocaleDateString(C.num), X + W, y, 10, false, grey, right);
       y += 6; d.setFillColor(217, 162, 115).rect(X, y, W, 0.8, 'F'); y += 12;
-      put(`${P.name}: dastlabki hisob`, X, y, 15, true); y += 7;
+      put(T('{0}: dastlabki hisob', P.name), X, y, 15, true); y += 7;
       const s = snapshot();
       if (s) { const h = Math.min(W * s.k, 92), w = h / s.k; d.addImage(s.data, 'JPEG', X, y, w, h); y += h; }
       y += 10;
       for (const [k, v] of result.lines) { put(k, X, y, 11, false, grey); put(v, X + W, y, 11, false, undefined, right); d.setDrawColor(227, 223, 213).line(X, y + 3, X + W, y + 3); y += 8.6; }
       y += 3; d.setFillColor(246, 232, 220).rect(X, y, W, 19, 'F');
       const free = result.total == null;
-      put('Mahsulot narxi', X + 6, y + 12, 12, false); put(free ? 'Sotuvchi bilan kelishiladi' : money(result.total), X + W - 6, y + 12.5, free ? 13 : 17, true, undefined, right); y += 27;
+      put(T('Mahsulot narxi'), X + 6, y + 12, 12, false); put(free ? T('Sotuvchi bilan kelishiladi') : money(result.total), X + W - 6, y + 12.5, free ? 13 : 17, true, undefined, right); y += 27;
       if (!free && inSom(result.total)) { put(inSom(result.total), X + W - 6, y - 1, 10, false, grey, right); y += 6; }
-      for (const [k, v] of [['Yetkazib berish', $('[data-delivery]').textContent], ["O'rnatish", $('[data-install]').textContent]]) { put(k, X, y, 11, false, grey); put(v, X + W, y, 11, false, undefined, right); y += 7.5; }
+      for (const [k, v] of [[T('Yetkazib berish'), $('[data-delivery]').textContent], [T('Oʻrnatish'), $('[data-install]').textContent]]) { put(k, X, y, 11, false, grey); put(v, X + W, y, 11, false, undefined, right); y += 7.5; }
       y += 3;
-      const note = (P.confirmed ? '' : 'Namunaviy narxlar asosida hisoblangan. ') + "Bu dastlabki hisob. Yakuniy narx o'lchov olingandan keyin tasdiqlanadi.";
-      d.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...grey).text(d.splitTextToSize(ascii(note), W), X, y);
+      const note = (P.confirmed ? '' : T('Namunaviy narxlar asosida hisoblangan.') + ' ') + T('Bu dastlabki hisob. Yakuniy narx oʻlchov olingandan keyin tasdiqlanadi.');
+      if (uni) wrap(note, 9, W).forEach((l, i) => put(l, X, y + i * 4.6, 9, false, grey));
+      else d.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...grey).text(d.splitTextToSize(ascii(note), W), X, y);
       const who = [C.company.phone, C.company.telegram && `t.me/${C.company.telegram}`, C.company.address].filter(Boolean).join('   ');
       if (who) put(who, X, 285, 10, false);
       d.save(`hadid-art-${P.id}-hisob.pdf`);
-    } catch (err) { console.error(err); window.say('PDF yaratilmadi. Internetni tekshirib, qayta bosing.'); }
+    } catch (err) { console.error(err); window.say(T('PDF yaratilmadi. Internetni tekshirib, qayta bosing.')); }
     b.disabled = false; b.textContent = text;
   });
 
   // ── Telegram ──
   tg.addEventListener('click', () => {
-    if (!C.company.telegram) { window.say('Sotuvchining Telegram manzili hali qoʻshilmagan.'); return; }
-    const res = update(); if (!res) { window.say('Avval oʻlchamlarni toʻgʻri kiriting.'); return; }
-    const t = [`Assalomu alaykum! ${P.name} boʻyicha yozyapman.`, ...res.lines.filter(([, v]) => v !== ASK).map(([k, v]) => `${k}: ${v}`)];
-    t.push(res.total == null ? 'Narxini aytib bera olasizmi?' : `Dastlabki narx: ${money(res.total)}`);
+    if (!C.company.telegram) { window.say(T('Sotuvchining Telegram manzili hali qoʻshilmagan.')); return; }
+    const res = update(); if (!res) { window.say(T('Avval oʻlchamlarni toʻgʻri kiriting.')); return; }
+    const t = [T('Assalomu alaykum! {0} boʻyicha yozyapman.', P.name), ...res.lines.filter(([, v]) => v !== ASK).map(([k, v]) => `${k}: ${v}`)];
+    t.push(res.total == null ? T('Narxini aytib bera olasizmi?') : `${T('Dastlabki narx')}: ${money(res.total)}`);
     window.open(`https://t.me/${C.company.telegram}?text=${encodeURIComponent(t.join('\n').replace(/\u00a0/g, ' '))}`, '_blank', 'noopener');
   });
 
   // ── Ishga tushirish ──
   if (paint) {
-    if (P.id === 'led-chiroq') { V.room.onload = paint; V.room.src = 'img/led-xona.webp'; anim.next = radio('shape').value; }
+    if (P.id === 'led-chiroq') { V.room.onload = paint; V.room.src = C.root + 'img/led-xona.webp'; anim.next = radio('shape').value; }
     new ResizeObserver(paint).observe(canvas);
     document.fonts && document.fonts.ready.then(paint);
   }
