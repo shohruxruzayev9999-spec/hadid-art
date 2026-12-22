@@ -147,9 +147,15 @@ p { text-wrap: pretty; }
 .quick { padding-top: clamp(4rem, 7vw, 6.5rem); }
 .quick-in { display: grid; grid-template-columns: 1fr 1fr; background: var(--dark); color: #fff; border-radius: 28px; overflow: hidden; }
 .quick form { padding: clamp(1.75rem, 4.2vw, 4rem); display: flex; flex-direction: column; justify-content: center; min-height: 580px; }
-.quick h2 { font-size: clamp(2.2rem, 3.9vw, 3.7rem); max-width: 9em; }
+.quick h2 { font-size: clamp(2.1rem, 2.9vw, 3.2rem); }
 .quick form > p { color: #c9bcb0; margin-top: 1rem; }
-.quick-f { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin: 2rem 0; }
+.quick-p { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
+.quick-p .chip { flex: 1 1 auto; text-align: center; color: #fff; }
+.quick-p .chip span { background: none; box-shadow: inset 0 0 0 1px #5b4f45; }
+.quick-p .chip input:checked + span { background: var(--copper); box-shadow: none; color: var(--ink); }
+.quick-p .chip input:focus-visible + span { outline-color: var(--copper); }
+.quick-f { display: flex; flex-wrap: wrap; gap: .7rem; margin: .9rem 0 1.6rem; }
+.quick-f[hidden], .quick-f label[hidden] { display: none; }
 .quick-f label { border-radius: 12px; box-shadow: inset 0 0 0 1px #5b4f45; padding: .7rem 1.1rem .6rem; color: #c9bcb0; font-size: .88rem; transition: box-shadow .2s; }
 .quick-f label:focus-within { box-shadow: inset 0 0 0 2px var(--copper); }
 .quick-f label:has([aria-invalid=true]) { box-shadow: inset 0 0 0 2px #ff9c86; }
@@ -159,10 +165,11 @@ p { text-wrap: pretty; }
 .quick-f em { font-style: normal; font-size: 1.1rem; color: #fff; }
 .quick-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .quick output { font-weight: 300; font-size: clamp(2.9rem, 4.6vw, 4.3rem); letter-spacing: -.05em; line-height: 1.1; white-space: nowrap; }
-.quick output.bad { font-size: 1.5rem; letter-spacing: -.02em; color: #ffb3a1; }
+.quick output.bad, .quick output.ask { font-size: 1.5rem; letter-spacing: -.02em; white-space: normal; } .quick output.bad { color: #ffb3a1; }
 .quick form > .quick-note { font-size: .92rem; margin-top: 1.4rem; }
 .quick-note a { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
-.quick-img img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.quick-img { position: relative; overflow: hidden; }
+.quick-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; } .quick-img img[src*=shakl], .quick-img img[src*=diffuzor] { object-position: 50% 50%; }
 
 /* Ishlar */
 .works { padding-block: clamp(5rem, 9vw, 8rem) clamp(2rem, 4vw, 3rem); }
@@ -442,3 +449,12 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 1.5px s
 @media (min-width: 1241px) { .top .nav { margin-left: auto; } }
 @media (max-width: 800px) { :lang(ru) .hero h2 { font-size: clamp(2.45rem, min(12.6vw, 8.6svh), 5rem); } }
 @media (max-width: 520px) { :lang(ru) .sw { grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); } }
+
+/* Tezkor hisob: maydonlar juft-juft turadi, eng uzun varianti sigʻmagani oʻzi toʻliq qatorga chiqadi */
+.quick form { container-type: inline-size; }
+.quick-f label { flex: 1 1 calc(50% - .35rem); }
+.quick-f select { width: auto; min-width: calc(100% + 4px); }
+@container (min-width: 460px) { .quick-f label:has([name=kind]) { order: -2; } [data-group=diffuzor] label:has([name=color]) { order: -1; } }
+@container (max-width: 600px) { .quick-f input, .quick-f select { font-size: 1.1rem; } .quick-f em { font-size: 1rem; } }
+@container (min-width: 460px) and (max-width: 600px) { .quick-f select { font-size: 1rem; } }
+@container (max-width: 420px) { .quick-p { gap: .4rem; } .quick-p .chip span { padding: .75rem .35rem; font-size: .92rem; white-space: nowrap; } .quick-f label { padding-inline: .85rem; } }
