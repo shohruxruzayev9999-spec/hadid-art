@@ -104,6 +104,7 @@ p { text-wrap: pretty; }
 .hero-cards { position: relative; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; }
 .hero-cards a { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: .85rem; border-radius: 16px; overflow: hidden; background: rgba(48, 38, 30, .5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: background-color .4s, transform .5s var(--ease); }
 .hero-cards a.on { background: rgba(90, 72, 57, .62); }
+.hero-cards picture { flex: none; }
 .hero-cards img { width: clamp(72px, 7.2vw, 104px); aspect-ratio: 1; object-fit: cover; object-position: 70% 50%; border-radius: 10px; flex: none; }
 .hero-cards b { display: block; font-weight: 600; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.25; }
 .hero-cards small { font-size: .92rem; color: #efe6dc; }
@@ -136,6 +137,7 @@ p { text-wrap: pretty; }
 .card { position: sticky; top: 88px; padding-bottom: 1.5rem; }
 .card-in { display: grid; grid-template-columns: 62fr 38fr; height: min(calc(100svh - 112px), 800px); background: var(--white); border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); transform-origin: 50% 0; }
 .card-img { overflow: hidden; min-height: 0; }
+.card-img picture { display: block; height: 100%; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .card-copy { padding: clamp(1.5rem, 3vw, 3.25rem); display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
 .card-copy h3 { font-size: clamp(2.1rem, 3.5vw, 3.6rem); font-weight: 300; letter-spacing: -.05em; line-height: 1.04; margin-bottom: 1.1rem; }
@@ -260,7 +262,6 @@ dt { color: var(--mute); }
 .p-media img[src*="diffuzor-bosh"] { object-position: 50% 0; }
 .p-media:has(img[src*="diffuzor-bosh"])::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(15, 10, 6, .75), transparent); pointer-events: none; }
 .p-media picture { display: block; height: 100%; }
-@media (max-width: 800px) { .p-media picture:has(source) { height: 130%; transform: translateY(-20%); } }
 .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
 .p-hero::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgba(15, 10, 6, .68), transparent 24%), linear-gradient(90deg, rgba(15, 10, 6, .8), rgba(15, 10, 6, .42) 38%, transparent 66%), linear-gradient(transparent 55%, rgba(15, 10, 6, .5)); }
 .p-copy { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(2rem, 5vw, 4rem); }
@@ -387,15 +388,18 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 1.5px s
   .more ul.n3 li:last-child { grid-column: 1 / -1; } .more ul.n3 li:last-child img { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 800px) {
-  .hero { min-height: 620px; max-height: 900px; padding: 6.2rem var(--pad) 1.1rem; }
-  .hero::before { background: linear-gradient(rgba(15, 10, 6, .72), rgba(15, 10, 6, .6) 46%, rgba(15, 10, 6, .2) 64%, rgba(15, 10, 6, .75)); }
+  /* Rasm yuqorida ochiq turadi, matn uning ostidagi toʻq qismda */
+  .hero { min-height: 620px; max-height: 900px; padding: 6.2rem var(--pad) 1.1rem; justify-content: flex-end; gap: 1.5rem; }
+  .hero::before { background: linear-gradient(rgba(15, 10, 6, .55), transparent 15%, transparent 32%, rgba(15, 10, 6, .8) 50%, var(--dark) 64%); }
+  .hero-media picture { height: 66%; } .hero-media img, .hero-media .on img, .hero-media img[src*="diffuzor-bosh"] { object-position: 50% 35%; }
+  .hero-copy { align-self: end; }
   .hero h2 { font-size: clamp(3rem, min(15.5vw, 9.6svh), 5rem); }
   .hero-body p { font-size: 1rem; margin-top: 1rem; }
   .hero-cards { gap: .5rem; }
   .hero-cards a { flex-direction: column; align-items: flex-start; padding: .6rem; gap: .55rem; border-radius: 14px; }
-  .hero-cards img { width: 100%; aspect-ratio: 1.5; border-radius: 9px; }
+  .hero-cards picture { width: 100%; } .hero-cards img { width: 100%; aspect-ratio: 1.5; border-radius: 9px; object-position: 50% 28%; }
   .hero-cards b { font-size: .98rem; letter-spacing: -.035em; } .hero-cards small { font-size: .84rem; letter-spacing: -.02em; display: block; line-height: 1.35; }
-  .hero-pause { bottom: 11.8rem; }
+  .hero-pause { bottom: auto; top: 5.4rem; }
 
   .work-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem .75rem; } .work { border-radius: 14px; }
   .viewer img { padding: 4.2rem 0 0; } .v-n, .v-p { top: auto !important; bottom: 1.1rem; } .viewer p { padding-inline: 5rem; min-height: 5.4rem; }
@@ -417,8 +421,9 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 1.5px s
   .map { min-height: 380px; }
   .foot-in { flex-direction: column; align-items: flex-start; }
   .p-hero { height: 92svh; max-height: 780px; }
-  .p-hero::before { background: linear-gradient(rgba(15, 10, 6, .6), transparent 22%, transparent 38%, rgba(15, 10, 6, .82) 72%); }
-  .p-media img { object-position: 82% 50%; }
+  .p-hero::before { background: linear-gradient(rgba(15, 10, 6, .55), transparent 16%, transparent 34%, rgba(15, 10, 6, .78) 52%, var(--dark) 68%); }
+  .p-media picture { height: 72%; } .p-media img, .p-media img[src*="diffuzor-bosh"] { object-position: 50% 35%; } .p-copy nav, .p-copy .crumbs { text-shadow: 0 0 10px rgba(15, 10, 6, .9), 0 0 3px rgba(15, 10, 6, .8); }
+  .p-media:has(img[src*="diffuzor-bosh"])::after { content: none; }
   .view { top: 74px; height: 32svh; min-height: 210px; border-radius: 16px; box-shadow: 0 0 0 10px var(--bg), 0 24px 20px -8px var(--bg); }
   [data-view=grilyato] { height: 276px; padding-bottom: 34px; }
   [data-view=grilyato] .view-tag { left: 14px; bottom: 10px; padding: 0; }
@@ -443,7 +448,7 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 1.5px s
   @view-transition { navigation: none; }
 }
 @media (min-width: 1241px) { .top .nav { margin-left: auto; } }
-@media (max-width: 800px) { :lang(ru) .hero h2 { font-size: clamp(2.45rem, min(12.6vw, 8.6svh), 5rem); } }
+@media (max-width: 800px) { :lang(ru) .hero h2 { font-size: clamp(2.45rem, min(12.6vw, 8.6svh), 5rem); } :is(:lang(kk), :lang(ky)) .hero h2 { font-size: clamp(2.1rem, min(10.2vw, 8.6svh), 5rem); } }
 @media (max-width: 520px) { :lang(ru) .sw { grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); } }
 
 /* Tezkor hisob: maydonlar juft-juft turadi, eng uzun varianti sigʻmagani oʻzi toʻliq qatorga chiqadi */
