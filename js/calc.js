@@ -193,8 +193,9 @@
       const note = (P.confirmed ? '' : T('Namunaviy narxlar asosida hisoblangan.') + ' ') + T('Bu dastlabki hisob. Yakuniy narx oʻlchov olingandan keyin tasdiqlanadi.');
       if (uni) wrap(note, 9, W).forEach((l, i) => put(l, X, y + i * 4.6, 9, false, grey));
       else d.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...grey).text(d.splitTextToSize(ascii(note), W), X, y);
-      const who = [C.company.phone, C.company.telegram && `t.me/${C.company.telegram}`, C.company.address].filter(Boolean).join('   ');
-      if (who) put(who, X, 285, 10, false);
+      const who = [C.company.phone, C.company.telegram && `t.me/${C.company.telegram}`].filter(Boolean).join('   ');
+      put(who, X, 281, 10, false);
+      if (C.company.address) put(C.company.address, X, 286.5, 10, false);
       d.save(`hadid-art-${P.id}-hisob.pdf`);
     } catch (err) { console.error(err); window.say(T('PDF yaratilmadi. Internetni tekshirib, qayta bosing.')); }
     b.disabled = false; b.textContent = text;
