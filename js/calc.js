@@ -7,14 +7,11 @@
   const $ = (s) => root.querySelector(s);
   const view = $('[data-view]'), canvas = view.querySelector('canvas'), plan = $('[data-plan]'), tag = $('[data-tag]');
   const dur = calm ? 0 : 0.7, M = T('m');
-  const ASK = T('Sotuvchi aytadi');
+  const { num, money } = window.Price;
 
-  // ── Raqamlar ──
-  const num = (n, d = 0) => Number(n).toLocaleString(C.num, { maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
-  const k1 = (n) => Math.round(n / 1000) * 1000; // soʻm: birlik narxi avval yaxlitlanadi, keyin koʻpaytiriladi
-  const som = (n) => `${num(k1(n))}\u00a0${T('soʻm')}`;
-  const money = (n) => (P.currency === 'USD' ? (C.lang === 'en' ? `$${num(Math.round(n * 100) / 100, 2)}` : `${num(Math.round(n * 100) / 100, 2)}\u00a0$`) : som(n));
-  const inSom = (n) => (P.currency === 'USD' && C.usdRate ? `≈ ${som(n * C.usdRate)}` : '');
+  // Kurs yozilsa, yonida soʻmdagi summa ham chiqadi; birlik narxi avval yaxlitlanadi
+  const som = (n) => `${num(Math.round(n / 1000) * 1000)}\u00a0${T('soʻm')}`;
+  const inSom = (n) => (C.usdRate ? `≈ ${som(n * C.usdRate)}` : '');
 
   // ── Qiymatlarni oʻqish ──
   let result = null, sig = '';
@@ -37,51 +34,21 @@
   // Shaklga tegishli boʻlmagan maydonlar va shu modelda yoʻq ranglar yashiriladi
   function tidy() {
     if (P.id === 'diffuzor') {
-      const kind = radio('kind').value, byColor = R.tayyor[radio('color').value];
+      const kind = radio('kind').value;
       form.querySelectorAll('[data-when]').forEach((f) => { f.hidden = f.dataset.when !== kind; });
-      form.querySelector('[name="thick"]').closest('.f').hidden = !!byColor && !byColor['0.3']; // oltin va kumush bitta qalinlikda
+      form.querySelector('[name="thick"]').closest('.f').hidden = !window.Price.usesThick(R, radio('color').value);
       return;
     }
     if (P.id !== 'led-chiroq') return;
     const shape = radio('shape').value;
     form.querySelectorAll('[data-when]').forEach((f) => { f.hidden = !f.dataset.when.split(' ').includes(shape); });
-    let allow = null;
-    if (shape === 'chiziqli') { const m = R.linear[radio('model').value]; allow = m.colors.filter((c) => !(c === 'oq' && (m.noWhite || []).includes(+radio('len').value))); }
-    if (shape === 'halqa') allow = R.ringColors;
+    const allow = window.Price.ledColors(R, (k) => radio(k).value);
     const opts = [...form.querySelectorAll('input[name="color"]')];
     opts.forEach((o) => { const off = !!allow && !allow.includes(o.value); o.disabled = off; o.closest('.swatch').hidden = off; });
     if (radio('color').disabled) opts.find((o) => !o.disabled).checked = true;
   }
 
-  // ── Formulalar ──
-  const compute = {
-    grilyato({ v, label }) {
-      const area = v.length * v.width, cells = Math.round((v.length * 1000 / v.cell) * (v.width * 1000 / v.cell)), unit = R[v.height][v.cell];
-      return { total: area * unit, units: area, lines: [[T('Xona'), `${num(v.length, 1)} × ${num(v.width, 1)} ${M}`], [T('Maydon'), `${num(area, 2)} ${M}²`], [T('Katak'), label.cell], [T('Balandlik'), label.height], [T('1 m² narxi'), money(unit)]], tag: T('Shu xonaga {0} ta katak', num(cells)) };
-    },
-    diffuzor({ v, label }) {
-      const ready = v.kind === 'tayyor', area = ready ? v.length * v.width : v.meters, t = R[v.kind][v.color], unit = t && (v.thick ? t[v.thick][v.strip] : t[v.strip]);
-      const lines = [[T('Turi'), label.kind], [T('Rang'), label.color], [T('Balandligi'), label.strip]];
-      if (v.thick) lines.push([T('Qalinligi'), label.thick]);
-      if (ready) lines.push([T('Shift'), `${num(v.length, 1)} × ${num(v.width, 1)} ${M}`], [T('Maydon'), `${num(area, 2)} ${M}²`]); else lines.push([T('Uzunligi'), `${num(area, 1)} ${M}`]);
-      lines.push([ready ? T('1 m² narxi') : T('1 metr narxi'), unit ? money(unit) : ASK]);
-      return { total: unit ? area * unit : null, units: area, lines, tag: `${label.color}, ${num(area, 2)} ${M}${ready ? '²' : ''}` };
-    },
-    'led-chiroq'({ v, label }) {
-      const lines = [[T('Shakli'), label.shape]]; let unit = null;
-      if (v.shape === 'chiziqli') {
-        const m = R.linear[v.model], i = R.sizes.indexOf(+v.len);
-        unit = (v.color === 'teri' ? m.teri : m.price)[i];
-        lines.push([T('Uzunligi'), label.len], [T('Model'), v.model], [T('Quvvati'), `${R.watt[m.watt][i]} ${T('W')}`]);
-      } else if (v.shape === 'halqa') {
-        const d = Math.round(v.dia / 10) * 10;
-        unit = R.ring[v.ring][(d - 60) / 10];
-        lines.push([T('Diametri'), T('{0} sm', d)], [T('Model'), v.ring]);
-      } else lines.push([T('Umumiy eni'), T('{0} sm', num(v.span))]);
-      lines.push([T('Rang'), label.color], [T('Soni'), T('{0} dona', num(v.qty))], [T('1 dona narxi'), unit ? money(unit) : ASK]);
-      return { total: unit ? v.qty * unit : null, units: v.qty, lines, tag: `${label.shape}, ${label.color.toLocaleLowerCase(C.lang)}` };
-    },
-  }[P.id];
+  const compute = (st) => window.Price.compute[P.id](R, st);
 
   // ── Koʻrinishlar ──
   const svgText = (x, y, t, extra = '') => `<text x="${x}" y="${y}" ${extra}>${t}</text>`;
@@ -237,9 +204,7 @@
   tg.addEventListener('click', () => {
     if (!C.company.telegram) { window.say(T('Sotuvchining Telegram manzili hali qoʻshilmagan.')); return; }
     const res = update(); if (!res) { window.say(T('Avval oʻlchamlarni toʻgʻri kiriting.')); return; }
-    const t = [T('Assalomu alaykum! {0} boʻyicha yozyapman.', P.name), ...res.lines.filter(([, v]) => v !== ASK).map(([k, v]) => `${k}: ${v}`)];
-    t.push(res.total == null ? T('Narxini aytib bera olasizmi?') : `${T('Dastlabki narx')}: ${money(res.total)}`);
-    window.open(`https://t.me/${C.company.telegram}?text=${encodeURIComponent(t.join('\n').replace(/\u00a0/g, ' '))}`, '_blank', 'noopener');
+    window.Price.order(P.name, res);
   });
 
   // ── Ishga tushirish ──
